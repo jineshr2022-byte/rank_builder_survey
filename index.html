@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Developer Financing Survey — Rank Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ── RESET & BASE ─────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0f0f1a;
+    --ink-2:     #4a4a6a;
+    --ink-3:     #8888aa;
+    --surface:   #ffffff;
+    --surface-2: #f7f7fb;
+    --surface-3: #efeffa;
+    --accent:    #2d2d7a;
+    --accent-2:  #4f46e5;
+    --accent-light: #ede9fe;
+    --gold:      #c9a84c;
+    --border:    rgba(0,0,20,0.10);
+    --border-2:  rgba(0,0,20,0.18);
+    --radius:    12px;
+    --radius-sm: 7px;
+    --shadow:    0 2px 20px rgba(45,45,122,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface-2);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* ── HEADER ───────────────────────────────────── */
+  .site-header {
+    background: var(--accent);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--gold); }
+  .header-tag {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── PROGRESS ─────────────────────────────────── */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.12);
+    height: 3px;
+    width: 100%;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── FORM CONTAINER ───────────────────────────── */
+  .form-outer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ── HERO CARD ─────────────────────────────────── */
+  .hero-card {
+    background: var(--accent);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 40px 36px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+  .meta-pill svg { opacity: 0.7; }
+
+  /* ── SECTION LABEL ────────────────────────────── */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 32px 0 12px;
+    padding-left: 2px;
+  }
+
+  /* ── QUESTION CARD ────────────────────────────── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .q-card:focus-within { border-color: var(--accent-2); }
+  .q-num {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .q-num .req { color: #e24b4a; }
+  .q-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 4px;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  /* ── SPLIT LAYOUT ─────────────────────────────── */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+  .split-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  /* ── OPTION ROWS ──────────────────────────────── */
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.45;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .opt-label:hover { background: var(--surface-3); border-color: var(--border-2); }
+  .opt-label input[type="radio"],
+  .opt-label input[type="checkbox"] { display: none; }
+  .opt-label input[type="radio"]:checked   ~ .opt-box { background: var(--accent-2); border-color: var(--accent-2); }
+  .opt-label input[type="checkbox"]:checked ~ .opt-box { background: var(--accent-2); border-color: var(--accent-2); }
+  .opt-label input[type="radio"]:checked   ~ .opt-box::after,
+  .opt-label input[type="checkbox"]:checked ~ .opt-box::after { opacity: 1; }
+  .opt-label:has(input:checked) { background: var(--accent-light); border-color: var(--accent-2); }
+
+  .opt-box {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    border: 1.5px solid var(--border-2);
+    border-radius: 50%;
+    margin-top: 1px;
+    position: relative;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt-box::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .opt-box.square { border-radius: 4px; }
+  .opt-box.square::after {
+    width: 9px; height: 7px;
+    background: none;
+    border: none;
+    content: '✓';
+    font-size: 10px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 2px; left: 1px;
+    transform: none;
+  }
+
+  /* ── GRID OPTIONS ─────────────────────────────── */
+  .opts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  @media (max-width: 480px) { .opts-grid { grid-template-columns: 1fr; } }
+
+  /* ── SCALE ─────────────────────────────────────── */
+  .scale-wrap {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .scale-btns {
+    display:flex;
+    gap:5px;
+  }
+
+  .scale-btn-lbl {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    cursor:pointer;
+  }
+
+  .scale-btn-lbl input {
+    display:none;
+  }
+
+  .scale-circle {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--border-2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-2);
+    transition:0.15s;
+  }
+
+  .scale-btn-lbl input:checked ~ .scale-circle {
+    background:var(--accent-2);
+    border-color:var(--accent-2);
+    color:#fff;
+  }
+
+  .scale-ends {
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--ink-3);
+  }
+
+  /* ── RANK LIST ─────────────────────────────────── */
+  .rank-list {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    cursor: grab;
+    font-size: 14px;
+    color: var(--ink);
+    user-select: none;
+    transition: box-shadow 0.15s, background 0.15s;
+  }
+  .rank-item:active { cursor: grabbing; }
+  .rank-item.dragging { box-shadow: 0 8px 24px rgba(45,45,122,0.15); background: #fff; border-color: var(--accent-2); opacity: 0.95; }
+  .rank-item.drag-over { border-color: var(--gold); background: #fffbf0; }
+  .rank-num-badge {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .drag-handle {
+    color: var(--ink-3);
+    font-size: 16px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ── TEXTAREA ─────────────────────────────────── */
+  textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface-2);
+    resize: vertical;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--accent-2); background: #fff; }
+  textarea::placeholder { color: var(--ink-3); }
+
+  /* ── TEXT INPUT ───────────────────────────────── */
+  .text-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface-2);
+    outline: none;
+    line-height: 1.5;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .text-input:focus { border-color: var(--accent-2); background: #fff; }
+  .text-input::placeholder { color: var(--ink-3); }
+  .input-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .input-wrap label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SUBMIT ───────────────────────────────────── */
+  .submit-area { margin-top: 28px; }
+  .submit-btn {
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .submit-btn:hover { background: var(--accent-2); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: var(--ink-3); cursor: not-allowed; }
+  .privacy-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── SUCCESS STATE ────────────────────────────── */
+  .success-card {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px 32px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .success-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+  .success-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .success-card p { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+
+  /* ── ERROR NOTE ───────────────────────────────── */
+  .error-note {
+    display: none;
+    background: #fff5f5;
+    border: 1px solid #fca5a5;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #b91c1c;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Rank <span>Group</span></div>
+    <div class="header-tag">Developer Survey</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<div class="form-outer">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div class="hero-eyebrow">Debt Syndication Advisory</div>
+    <h1 class="hero-title">Tell us about your <em>financing needs</em></h1>
+    <p class="hero-desc">Help Rank Group understand your project pipeline and debt requirements so we can serve you better. Takes under 3 minutes.</p>
+    <div class="hero-meta">
+      <div class="meta-pill">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        3 minutes
+      </div>
+      <div class="meta-pill">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Confidential
+      </div>
+      <div class="meta-pill">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        9 questions
+      </div>
+    </div>
+  </div>
+
+  <form id="surveyForm" novalidate>
+
+    <!-- ── SECTION 0: CONTACT DETAILS ── -->
+    <div class="section-label">Your details</div>
+
+    <div class="q-card">
+      <div class="q-num">Contact info <span class="req">*</span></div>
+      <div class="q-title">Who are we speaking with?</div>
+      <div class="q-hint">Your name and group / company name are required so we can follow up</div>
+      <div class="split" style="margin-bottom:14px;">
+        <div class="input-wrap">
+          <label for="contactName">Your name <span style="color:#e24b4a;">*</span></label>
+          <input class="text-input" type="text" id="contactName" name="contactName" placeholder="e.g. Rahul Mehta" required />
+        </div>
+        <div class="input-wrap">
+          <label for="groupName">Developer / group name <span style="color:#e24b4a;">*</span></label>
+          <input class="text-input" type="text" id="groupName" name="groupName" placeholder="e.g. Prestige Group" required />
+        </div>
+      </div>
+      <div class="input-wrap" style="max-width:280px;">
+        <label for="contactNumber">Mobile number <span style="color:var(--ink-3);font-weight:400;text-transform:none;letter-spacing:0;">— optional</span></label>
+        <input class="text-input" type="tel" id="contactNumber" name="contactNumber" placeholder="e.g. +91 98765 43210" />
+      </div>
+    </div>
+
+    <!-- ── SECTION 1: COMPANY PROFILE ── -->
+    <div class="section-label">Company profile</div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-num">Q1 of 9 <span class="req">*</span></div>
+      <div class="q-title">What best describes your company — and how large are your projects?</div>
+      <div class="q-hint">Select your primary business type and annual GDV range</div>
+      <div class="split">
+        <div>
+          <div class="split-label">Business type</div>
+          <div class="opts" id="businessType">
+            <label class="opt-label"><input type="radio" name="businessType" value="Residential (apartments, villas, plots)" required /><div class="opt-box"></div>Residential (apartments, villas, plots)</label>
+            <label class="opt-label"><input type="radio" name="businessType" value="Commercial (offices, retail, mixed-use)" /><div class="opt-box"></div>Commercial (offices, retail, mixed-use)</label>
+            <label class="opt-label"><input type="radio" name="businessType" value="Township / large-scale" /><div class="opt-box"></div>Township / large-scale</label>
+            <label class="opt-label"><input type="radio" name="businessType" value="Industrial / warehousing" /><div class="opt-box"></div>Industrial / warehousing</label>
+            <label class="opt-label"><input type="radio" name="businessType" value="Diversified" /><div class="opt-box"></div>Diversified</label>
+          </div>
+        </div>
+        <div>
+          <div class="split-label">Annual GDV launched</div>
+          <div class="opts" id="annualGDV">
+            <label class="opt-label"><input type="radio" name="annualGDV" value="Below ₹100 Cr" required /><div class="opt-box"></div>Below ₹100 Cr</label>
+            <label class="opt-label"><input type="radio" name="annualGDV" value="₹100 Cr – ₹500 Cr" /><div class="opt-box"></div>₹100 Cr – ₹500 Cr</label>
+            <label class="opt-label"><input type="radio" name="annualGDV" value="₹500 Cr – ₹1,000 Cr" /><div class="opt-box"></div>₹500 Cr – ₹1,000 Cr</label>
+            <label class="opt-label"><input type="radio" name="annualGDV" value="₹1,000 Cr – ₹5,000 Cr" /><div class="opt-box"></div>₹1,000 Cr – ₹5,000 Cr</label>
+            <label class="opt-label"><input type="radio" name="annualGDV" value="Above ₹5,000 Cr" /><div class="opt-box"></div>Above ₹5,000 Cr</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: FINANCING ── -->
+    <div class="section-label">Current financing structure</div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-num">Q2 of 9 <span class="req">*</span></div>
+      <div class="q-title">Which debt instruments have you used in the last 2 years, and how do you approach borrowing?</div>
+      <div class="q-hint">Select all instruments that apply</div>
+      <div class="opts-grid" style="margin-bottom:18px;" id="debtInstruments">
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Bank construction finance (PSU / private)" /><div class="opt-box square"></div>Bank construction finance (PSU / private)</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Large NBFC (Piramal, HDFC Capital, Godrej)" /><div class="opt-box square"></div>Large NBFC (Piramal, HDFC Capital, Godrej)</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Mid-size / boutique NBFC" /><div class="opt-box square"></div>Mid-size / boutique NBFC</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="NCD / debenture issuances" /><div class="opt-box square"></div>NCD / debenture issuances</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Mezzanine / structured debt" /><div class="opt-box square"></div>Mezzanine / structured debt</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="HFC (Housing Finance Companies)" /><div class="opt-box square"></div>HFC (Housing Finance Companies)</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Land acquisition / LRD loans" /><div class="opt-box square"></div>Land acquisition / LRD loans</label>
+        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Promoter / family funding only" /><div class="opt-box square"></div>Promoter / family funding only</label>
+      </div>
+      <div class="split-label">Overall borrowing approach</div>
+      <div class="opts" id="borrowingApproach">
+        <label class="opt-label"><input type="radio" name="borrowingApproach" value="Conservative — minimal debt" required /><div class="opt-box"></div>Conservative — minimal debt</label>
+        <label class="opt-label"><input type="radio" name="borrowingApproach" value="Balanced — debt and own funds" /><div class="opt-box"></div>Balanced — debt and own funds</label>
+        <label class="opt-label"><input type="radio" name="borrowingApproach" value="Aggressive — high leverage for growth" /><div class="opt-box"></div>Aggressive — high leverage for growth</label>
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: PAIN POINTS ── -->
+    <div class="section-label">Pain points</div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-num">Q3 of 9 <span class="req">*</span></div>
+      <div class="q-title">What are your biggest challenges when raising construction debt today?</div>
+      <div class="q-hint">Select all that apply</div>
+      <div class="opts-grid" id="challenges">
+        <label class="opt-label"><input type="checkbox" name="challenges" value="High cost of capital / interest rates" /><div class="opt-box square"></div>High cost of capital / interest rates</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="Lengthy due diligence and approvals" /><div class="opt-box square"></div>Lengthy due diligence and approvals</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="Stringent collateral requirements" /><div class="opt-box square"></div>Stringent collateral requirements</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="Limited appetite for early-stage projects" /><div class="opt-box square"></div>Limited appetite for early-stage projects</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="Onerous covenants / conditions precedent" /><div class="opt-box square"></div>Onerous covenants / conditions precedent</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="Managing multiple lenders in a consortium" /><div class="opt-box square"></div>Managing multiple lenders in a consortium</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="RERA-related lender hesitation" /><div class="opt-box square"></div>RERA-related lender hesitation</label>
+        <label class="opt-label"><input type="checkbox" name="challenges" value="Difficulty getting unsecured deals" /><div class="opt-box square"></div>Difficulty getting unsecured deals</label>
+      </div>
+    </div>
+
+    <!-- ── SECTION 4: LENDER PREFERENCES ── -->
+    <div class="section-label">Lender preferences</div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-num">Q4 of 9 <span class="req">*</span></div>
+      <div class="q-title">At what project stage do you prefer to onboard debt — and what loan tenure suits you best?</div>
+      <div class="split">
+        <div>
+          <div class="split-label">Preferred onboarding stage</div>
+          <div class="opts" id="onboardingStage">
+            <label class="opt-label"><input type="radio" name="onboardingStage" value="Land acquisition" required /><div class="opt-box"></div>Land acquisition</label>
+            <label class="opt-label"><input type="radio" name="onboardingStage" value="Pre-RERA / pre-approvals" /><div class="opt-box"></div>Pre-RERA / pre-approvals</label>
+            <label class="opt-label"><input type="radio" name="onboardingStage" value="Post-RERA" /><div class="opt-box"></div>Post-RERA</label>
+            <label class="opt-label"><input type="radio" name="onboardingStage" value="Early construction (0–30%)" /><div class="opt-box"></div>Early construction (0–30%)</label>
+            <label class="opt-label"><input type="radio" name="onboardingStage" value="Mid construction (30–70%)" /><div class="opt-box"></div>Mid construction (30–70%)</label>
+            <label class="opt-label"><input type="radio" name="onboardingStage" value="Last-mile / near-completion" /><div class="opt-box"></div>Last-mile / near-completion</label>
+          </div>
+        </div>
+        <div>
+          <div class="split-label">Preferred loan tenure</div>
+          <div class="opts" id="loanTenure">
+            <label class="opt-label"><input type="radio" name="loanTenure" value="12 – 24 months" required /><div class="opt-box"></div>12 – 24 months</label>
+            <label class="opt-label"><input type="radio" name="loanTenure" value="24 – 36 months" /><div class="opt-box"></div>24 – 36 months</label>
+            <label class="opt-label"><input type="radio" name="loanTenure" value="36 – 48 months" /><div class="opt-box"></div>36 – 48 months</label>
+            <label class="opt-label"><input type="radio" name="loanTenure" value="48 months and above" /><div class="opt-box"></div>48 months and above</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-num">Q5 of 9 <span class="req">*</span></div>
+      <div class="q-title">When choosing a lender, what matters most to you?</div>
+      <div class="q-hint">Select one</div>
+      <div class="opts" id="lenderPriority">
+        <label class="opt-label"><input type="radio" name="lenderPriority" value="Lower rate — even with stricter disbursement controls" required /><div class="opt-box"></div>Lower rate — even with stricter disbursement controls</label>
+        <label class="opt-label"><input type="radio" name="lenderPriority" value="Moderate rate with moderate restrictions" /><div class="opt-box"></div>Moderate rate with moderate restrictions</label>
+        <label class="opt-label"><input type="radio" name="lenderPriority" value="Higher rate but minimal disbursement restrictions" /><div class="opt-box"></div>Higher rate but minimal disbursement restrictions</label>
+      </div>
+    </div>
+
+    <!-- ── SECTION 5: ADVISOR ── -->
+    <div class="section-label">Advisor relationship</div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-num">Q6 of 9 <span class="req">*</span></div>
+      <div class="q-title">Rank what matters most when choosing a debt syndication advisor.</div>
+      <div class="q-hint">Drag and drop to reorder — 1 is most important</div>
+      <div class="rank-list" id="rankList">
+        <div class="rank-item" draggable="true" data-value="Access to a wide lender network"><div class="rank-num-badge">1</div>Access to a wide lender network<span class="drag-handle">⠿</span></div>
+        <div class="rank-item" draggable="true" data-value="Speed and execution certainty"><div class="rank-num-badge">2</div>Speed and execution certainty<span class="drag-handle">⠿</span></div>
+        <div class="rank-item" draggable="true" data-value="Competitive interest rate outcomes"><div class="rank-num-badge">3</div>Competitive interest rate outcomes<span class="drag-handle">⠿</span></div>
+        <div class="rank-item" draggable="true" data-value="Structuring expertise (LTV, tenor, covenants)"><div class="rank-num-badge">4</div>Structuring expertise (LTV, tenor, covenants)<span class="drag-handle">⠿</span></div>
+        <div class="rank-item" draggable="true" data-value="Track record in similar deals"><div class="rank-num-badge">5</div>Track record in similar deals<span class="drag-handle">⠿</span></div>
+        <div class="rank-item" draggable="true" data-value="Confidentiality and discretion"><div class="rank-num-badge">6</div>Confidentiality and discretion<span class="drag-handle">⠿</span></div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 6: DECISION MAKING ── -->
+    <div class="section-label">Decision-making</div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-num">Q7 of 9 <span class="req">*</span></div>
+      <div class="q-title">Who drives debt fundraising decisions — and how quickly does internal approval happen once a term sheet arrives?</div>
+      <div class="split">
+        <div>
+          <div class="split-label">Primary decision-maker</div>
+          <div class="opts" id="decisionMaker">
+            <label class="opt-label"><input type="radio" name="decisionMaker" value="Promoter / MD / CMD" required /><div class="opt-box"></div>Promoter / MD / CMD</label>
+            <label class="opt-label"><input type="radio" name="decisionMaker" value="CFO / Finance Director" /><div class="opt-box"></div>CFO / Finance Director</label>
+            <label class="opt-label"><input type="radio" name="decisionMaker" value="Finance committee" /><div class="opt-box"></div>Finance committee</label>
+            <label class="opt-label"><input type="radio" name="decisionMaker" value="Board approval required" /><div class="opt-box"></div>Board approval required</label>
+          </div>
+        </div>
+        <div>
+          <div class="split-label">Internal approval timeline</div>
+          <div class="opts" id="approvalTimeline">
+            <label class="opt-label"><input type="radio" name="approvalTimeline" value="Less than 1 week" required /><div class="opt-box"></div>Less than 1 week</label>
+            <label class="opt-label"><input type="radio" name="approvalTimeline" value="1 – 2 weeks" /><div class="opt-box"></div>1 – 2 weeks</label>
+            <label class="opt-label"><input type="radio" name="approvalTimeline" value="2 – 4 weeks" /><div class="opt-box"></div>2 – 4 weeks</label>
+            <label class="opt-label"><input type="radio" name="approvalTimeline" value="More than 4 weeks" /><div class="opt-box"></div>More than 4 weeks</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 7: FUTURE OUTLOOK ── -->
+    <div class="section-label">Future pipeline</div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-num">Q8 of 9 <span class="req">*</span></div>
+      <div class="q-title">How many projects will need debt syndication support in the next 12–18 months — and how likely are you to use a dedicated advisor?</div>
+      <div class="split">
+        <div>
+          <div class="split-label">Projects needing support</div>
+          <div class="opts" id="projectsPipeline">
+            <label class="opt-label"><input type="radio" name="projectsPipeline" value="None currently planned" required /><div class="opt-box"></div>None currently planned</label>
+            <label class="opt-label"><input type="radio" name="projectsPipeline" value="1 project" /><div class="opt-box"></div>1 project</label>
+            <label class="opt-label"><input type="radio" name="projectsPipeline" value="2 – 3 projects" /><div class="opt-box"></div>2 – 3 projects</label>
+            <label class="opt-label"><input type="radio" name="projectsPipeline" value="4 or more projects" /><div class="opt-box"></div>4 or more projects</label>
+          </div>
+        </div>
+        <div>
+          <div class="split-label">Likelihood to engage an advisor (1–7)</div>
+          <div class="scale-wrap">
+            <div class="scale-btns" id="advisorLikelihood">
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="1" required /><div class="scale-circle">1</div></label>
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="2" /><div class="scale-circle">2</div></label>
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="3" /><div class="scale-circle">3</div></label>
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="4" /><div class="scale-circle">4</div></label>
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="5" /><div class="scale-circle">5</div></label>
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="6" /><div class="scale-circle">6</div></label>
+              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="7" /><div class="scale-circle">7</div></label>
+            </div>
+            <div class="scale-ends"><span>Very unlikely</span><span>Very likely</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-num">Q9 of 9 — Optional</div>
+      <div class="q-title">What do you wish a debt advisor truly understood about your financing needs?</div>
+      <div class="q-hint">Optional — but the most valuable question on this form</div>
+      <textarea name="openFeedback" id="openFeedback" placeholder="Your thoughts here..."></textarea>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span id="submitText">Submit response</span>
+        <svg id="submitArrow" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div class="error-note" id="errorNote">Something went wrong submitting your response. Please try again or contact us directly.</div>
+      <p class="privacy-note">Responses are confidential and used solely by Rank Group for client research.<br>We do not share your data with lenders or third parties without your consent.</p>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success-card" id="successCard">
+    <div class="success-icon">✓</div>
+    <h2>Thank you for responding</h2>
+    <p>Your input has been recorded. The Rank Group team will be in touch shortly.<br><br>
+    <strong style="color:var(--ink);">Rank Group · Debt Syndication Advisory</strong></p>
+  </div>
+
+</div><!-- /form-outer -->
+
+<script>
+// ── CONFIGURATION ─────────────────────────────────────────────
+// !! Replace this with your deployed Apps Script Web App URL !!
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6kTcQvHwRm9_CvgprJ_CHbUhpvSuEngUM82OMyXZdt5F36lXsduUrIaWqH6K79ApS/exec";
+
+// ── PROGRESS BAR ──────────────────────────────────────────────
+(function() {
+  var cards = document.querySelectorAll('.q-card');
+  var bar   = document.getElementById('progressBar');
+  function update() {
+    var answered = 0;
+    cards.forEach(function(card) {
+      var radios    = card.querySelectorAll('input[type="radio"]:checked');
+      var checks    = card.querySelectorAll('input[type="checkbox"]:checked');
+      var textarea  = card.querySelector('textarea');
+      if (radios.length || checks.length || (textarea && textarea.value.trim())) answered++;
+    });
+    bar.style.width = Math.round((answered / cards.length) * 100) + '%';
+  }
+  document.getElementById('surveyForm').addEventListener('change', update);
+  document.getElementById('openFeedback').addEventListener('input', update);
+})();
+
+// ── DRAG-TO-RANK ──────────────────────────────────────────────
+(function() {
+  var list    = document.getElementById('rankList');
+  var dragged = null;
+
+  list.addEventListener('dragstart', function(e) {
+    dragged = e.target.closest('.rank-item');
+    if (!dragged) return;
+    dragged.classList.add('dragging');
+  });
+  list.addEventListener('dragend', function() {
+    if (dragged) dragged.classList.remove('dragging');
+    list.querySelectorAll('.rank-item').forEach(function(i) { i.classList.remove('drag-over'); });
+    updateRankBadges();
+  });
+  list.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    var target = e.target.closest('.rank-item');
+    if (!target || target === dragged) return;
+    list.querySelectorAll('.rank-item').forEach(function(i) { i.classList.remove('drag-over'); });
+    target.classList.add('drag-over');
+    var rect = target.getBoundingClientRect();
+    var mid  = rect.top + rect.height / 2;
+    if (e.clientY < mid) {
+      list.insertBefore(dragged, target);
+    } else {
+      list.insertBefore(dragged, target.nextSibling);
+    }
+  });
+
+  function updateRankBadges() {
+    list.querySelectorAll('.rank-item').forEach(function(item, i) {
+      item.querySelector('.rank-num-badge').textContent = i + 1;
+    });
+  }
+})();
+
+// ── FORM SUBMISSION ───────────────────────────────────────────
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Collect radio/checkbox values
+  function radio(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function checks(name) {
+    return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(el) { return el.value; });
+  }
+
+  // Advisor ranking order
+  var rankItems = document.querySelectorAll('#rankList .rank-item');
+  var advisorRanking = Array.from(rankItems).map(function(item) { return item.dataset.value; });
+
+  // Validation — check required text inputs
+  var contactName  = document.getElementById('contactName').value.trim();
+  var groupName    = document.getElementById('groupName').value.trim();
+  if (!contactName || !groupName) {
+    alert('Please enter your name and developer / group name before submitting.');
+    return;
+  }
+
+  // Validation — check required radios
+  var required = ['businessType','annualGDV','borrowingApproach','onboardingStage','loanTenure','lenderPriority','decisionMaker','approvalTimeline','projectsPipeline','advisorLikelihood'];
+  var missing  = required.filter(function(name) { return !radio(name); });
+  if (missing.length) {
+    alert('Please answer all required questions before submitting.');
+    return;
+  }
+
+  var payload = {
+    contactName:       contactName,
+    groupName:         groupName,
+    contactNumber:     document.getElementById('contactNumber').value.trim(),
+    businessType:      radio('businessType'),
+    annualGDV:         radio('annualGDV'),
+    debtInstruments:   checks('debtInstruments'),
+    borrowingApproach: radio('borrowingApproach'),
+    challenges:        checks('challenges'),
+    onboardingStage:   radio('onboardingStage'),
+    loanTenure:        radio('loanTenure'),
+    lenderPriority:    radio('lenderPriority'),
+    advisorRanking:    advisorRanking,
+    decisionMaker:     radio('decisionMaker'),
+    approvalTimeline:  radio('approvalTimeline'),
+    projectsPipeline:  radio('projectsPipeline'),
+    advisorLikelihood: radio('advisorLikelihood'),
+    openFeedback:      document.getElementById('openFeedback').value.trim()
+  };
+
+  var btn  = document.getElementById('submitBtn');
+  var txt  = document.getElementById('submitText');
+  var err  = document.getElementById('errorNote');
+  btn.disabled = true;
+  txt.textContent = 'Submitting…';
+  err.style.display = 'none';
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(function() {
+    document.getElementById('surveyForm').style.display = 'none';
+    document.getElementById('successCard').style.display = 'block';
+    document.querySelector('.hero-card').style.display = 'none';
+    document.querySelectorAll('.section-label').forEach(function(el) { el.style.display = 'none'; });
+  })
+  .catch(function() {
+    btn.disabled = false;
+    txt.textContent = 'Submit response';
+    err.style.display = 'block';
+  });
+});
+</script>
+</body>
+</html>
